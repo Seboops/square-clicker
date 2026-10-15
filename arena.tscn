@@ -1,7 +1,87 @@
 [gd_scene format=3 uid="uid://bc2pmtbexl0it"]
 
-[ext_resource type="Script" uid="uid://dye4p3g2q2knj" path="res://track.gd" id="1_444vf"]
+[ext_resource type="Script" uid="uid://brj5uipfa0sl5" path="res://sine_track.gd" id="1_444vf"]
 [ext_resource type="PackedScene" uid="uid://dr2ju8ovg1sy3" path="res://objects/box.tscn" id="1_ubfh8"]
+[ext_resource type="Script" uid="uid://bwcf4pjgprn0k" path="res://addons/rmsmartshape/shapes/point.gd" id="4_35c7g"]
+[ext_resource type="Script" uid="uid://bo5f7qe27jfje" path="res://addons/rmsmartshape/shapes/point_array.gd" id="4_yokb4"]
+[ext_resource type="Script" uid="uid://llobjh5hvry" path="res://addons/rmsmartshape/shapes/mesh.gd" id="5_35c7g"]
+[ext_resource type="Script" uid="uid://mc8hrt0xxmjg" path="res://addons/rmsmartshape/shapes/mesh_cache.gd" id="6_n068f"]
+[ext_resource type="Script" uid="uid://0lhxan4cqrc1" path="res://addons/rmsmartshape/materials/edge_material_metadata.gd" id="7_g8a64"]
+[ext_resource type="Script" uid="uid://d0xjijisx1woh" path="res://addons/rmsmartshape/materials/edge_material.gd" id="7_uvldv"]
+[ext_resource type="Texture2D" uid="uid://dbsvk8rjetevp" path="res://sprites/boxes/normal.png" id="8_nb1nt"]
+[ext_resource type="Script" uid="uid://nc5bfedvnpgm" path="res://addons/rmsmartshape/materials/shape_material.gd" id="8_uvldv"]
+[ext_resource type="Script" uid="uid://d218yx0d1ilsn" path="res://addons/rmsmartshape/normal_range.gd" id="9_u834y"]
+
+[sub_resource type="Resource" id="Resource_yokb4"]
+script = ExtResource("4_35c7g")
+point_in = Vector2(-150, -150)
+point_out = Vector2(150, 150)
+
+[sub_resource type="Resource" id="Resource_35c7g"]
+script = ExtResource("4_35c7g")
+position = Vector2(300, 0)
+point_in = Vector2(-150, -150)
+point_out = Vector2(150, 150)
+
+[sub_resource type="Resource" id="Resource_n068f"]
+script = ExtResource("4_35c7g")
+position = Vector2(600, 0)
+point_in = Vector2(-150, -150)
+point_out = Vector2(150, 150)
+
+[sub_resource type="Resource" id="Resource_g8a64"]
+script = ExtResource("4_35c7g")
+position = Vector2(900, 0)
+point_in = Vector2(-150, -150)
+point_out = Vector2(150, 150)
+
+[sub_resource type="Resource" id="Resource_uvldv"]
+script = ExtResource("4_35c7g")
+position = Vector2(1200, 0)
+point_in = Vector2(-150, -150)
+point_out = Vector2(150, 150)
+texture_idx = 1
+
+[sub_resource type="Resource" id="Resource_nb1nt"]
+script = ExtResource("4_yokb4")
+_points = {
+0: SubResource("Resource_yokb4"),
+1: SubResource("Resource_35c7g"),
+2: SubResource("Resource_n068f"),
+3: SubResource("Resource_g8a64"),
+4: SubResource("Resource_uvldv")
+}
+_point_order = PackedInt32Array(0, 1, 2, 3, 4)
+_next_key = 5
+
+[sub_resource type="Resource" id="Resource_u834y"]
+script = ExtResource("6_n068f")
+
+[sub_resource type="Resource" id="Resource_dl5k8"]
+script = ExtResource("7_uvldv")
+textures = Array[Texture2D]([ExtResource("8_nb1nt")])
+metadata/_custom_type_script = "uid://d0xjijisx1woh"
+
+[sub_resource type="Resource" id="Resource_w3v2p"]
+script = ExtResource("9_u834y")
+distance = 360.0
+
+[sub_resource type="Resource" id="Resource_la15b"]
+script = ExtResource("7_g8a64")
+edge_material = SubResource("Resource_dl5k8")
+normal_range = SubResource("Resource_w3v2p")
+metadata/_custom_type_script = "uid://0lhxan4cqrc1"
+
+[sub_resource type="Resource" id="Resource_3vubs"]
+script = ExtResource("8_uvldv")
+_edge_meta_materials = Array[ExtResource("7_g8a64")]([SubResource("Resource_la15b")])
+metadata/_custom_type_script = "uid://nc5bfedvnpgm"
+
+[sub_resource type="Resource" id="Resource_1s3fb"]
+script = ExtResource("6_n068f")
+
+[sub_resource type="Resource" id="Resource_1pekq"]
+script = ExtResource("6_n068f")
 
 [node name="Node2D" type="Node2D" unique_id=1195415646]
 
@@ -10,32 +90,34 @@
 [node name="Tracks" type="Node2D" parent="TrackBox" unique_id=1579591582]
 position = Vector2(0, 14)
 
-[node name="Track" type="Line2D" parent="TrackBox/Tracks" unique_id=1895890469]
-position = Vector2(0, 99)
-points = PackedVector2Array(0, 0, 181, 50, 386, -35, 542, 66, 661, -35, 835, 40, 1200, 0)
-width = 25.0
-default_color = Color(0.18000486, 0.18000486, 0.18000486, 1)
+[node name="SineTrack" type="Node2D" parent="TrackBox/Tracks" unique_id=204748300]
+position = Vector2(0, 90)
 script = ExtResource("1_444vf")
+periods = 5
+_points = SubResource("Resource_nb1nt")
+_mesh_cache = SubResource("Resource_u834y")
+shape_material = SubResource("Resource_3vubs")
+metadata/_custom_type_script = "uid://brj5uipfa0sl5"
 
-[node name="Line2D2" type="Line2D" parent="TrackBox/Tracks" unique_id=846906659]
-position = Vector2(0, 224)
-points = PackedVector2Array(0, 0, 1200, 0)
-width = 25.0
-default_color = Color(0.18000486, 0.18000486, 0.18000486, 1)
+[node name="SineTrack2" type="Node2D" parent="TrackBox/Tracks" unique_id=1798316372]
+position = Vector2(0, 238)
+script = ExtResource("1_444vf")
+periods = 5
+_points = SubResource("Resource_nb1nt")
+_mesh_cache = SubResource("Resource_1s3fb")
+shape_material = SubResource("Resource_3vubs")
+metadata/_custom_type_script = "uid://brj5uipfa0sl5"
 
-[node name="Line2D3" type="Line2D" parent="TrackBox/Tracks" unique_id=522879565]
-position = Vector2(0, 351)
-points = PackedVector2Array(0, 0, 1200, 0)
-width = 25.0
-default_color = Color(0.18000486, 0.18000486, 0.18000486, 1)
-
-[node name="Line2D4" type="Line2D" parent="TrackBox/Tracks" unique_id=731495995]
-position = Vector2(0, 484)
-points = PackedVector2Array(0, 0, 1200, 0)
-width = 25.0
-default_color = Color(0.18000486, 0.18000486, 0.18000486, 1)
+[node name="SineTrack3" type="Node2D" parent="TrackBox/Tracks" unique_id=692750570]
+position = Vector2(0, 409)
+script = ExtResource("1_444vf")
+periods = 5
+_points = SubResource("Resource_nb1nt")
+_mesh_cache = SubResource("Resource_1pekq")
+shape_material = SubResource("Resource_3vubs")
+metadata/_custom_type_script = "uid://brj5uipfa0sl5"
 
 [node name="Boxes" type="Node2D" parent="." unique_id=1190360250]
 
 [node name="Box" parent="Boxes" unique_id=1249456772 node_paths=PackedStringArray("track") instance=ExtResource("1_ubfh8")]
-track = NodePath("../../TrackBox/Tracks/Track")
+track = NodePath("../../TrackBox/Tracks/SineTrack")
