@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://bc2pmtbexl0it"]
 
+[ext_resource type="Script" uid="uid://dye4p3g2q2knj" path="res://track.gd" id="1_444vf"]
 [ext_resource type="PackedScene" uid="uid://dr2ju8ovg1sy3" path="res://objects/box.tscn" id="1_ubfh8"]
 
 [node name="Node2D" type="Node2D" unique_id=1195415646]
@@ -9,11 +10,12 @@
 [node name="Tracks" type="Node2D" parent="TrackBox" unique_id=1579591582]
 position = Vector2(0, 14)
 
-[node name="Line2D" type="Line2D" parent="TrackBox/Tracks" unique_id=1895890469]
+[node name="Track" type="Line2D" parent="TrackBox/Tracks" unique_id=1895890469]
 position = Vector2(0, 99)
-points = PackedVector2Array(0, 0, 1200, 0)
+points = PackedVector2Array(0, 0, 181, 50, 386, -35, 542, 66, 661, -35, 835, 40, 1200, 0)
 width = 25.0
 default_color = Color(0.18000486, 0.18000486, 0.18000486, 1)
+script = ExtResource("1_444vf")
 
 [node name="Line2D2" type="Line2D" parent="TrackBox/Tracks" unique_id=846906659]
 position = Vector2(0, 224)
@@ -35,4 +37,5 @@ default_color = Color(0.18000486, 0.18000486, 0.18000486, 1)
 
 [node name="Boxes" type="Node2D" parent="." unique_id=1190360250]
 
-[node name="Box" parent="Boxes" unique_id=1249456772 instance=ExtResource("1_ubfh8")]
+[node name="Box" parent="Boxes" unique_id=1249456772 node_paths=PackedStringArray("track") instance=ExtResource("1_ubfh8")]
+track = NodePath("../../TrackBox/Tracks/Track")
