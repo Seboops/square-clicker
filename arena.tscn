@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://bc2pmtbexl0it"]
+
+[ext_resource type="Shader" uid="uid://2odhqloit3x" path="res://box.gdshader" id="1_ubfh8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4psxy"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_kwkco"]
+shader = ExtResource("1_ubfh8")
+shader_parameter/color = Color(0, 0, 0, 1)
+shader_parameter/power = 1.5350000000000001
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_51oux"]
+size = Vector2(8, 8)
+
+[node name="Node2D" type="Node2D" unique_id=1195415646]
+
+[node name="TrackBox" type="Node2D" parent="." unique_id=2107665347]
+
+[node name="Tracks" type="Node2D" parent="TrackBox" unique_id=1579591582]
+position = Vector2(0, 14)
+
+[node name="Line2D" type="Line2D" parent="TrackBox/Tracks" unique_id=1895890469]
+position = Vector2(0, 99)
+points = PackedVector2Array(0, 0, 1200, 0)
+width = 25.0
+default_color = Color(0.18000486, 0.18000486, 0.18000486, 1)
+
+[node name="Line2D2" type="Line2D" parent="TrackBox/Tracks" unique_id=846906659]
+position = Vector2(0, 224)
+points = PackedVector2Array(0, 0, 1200, 0)
+width = 25.0
+default_color = Color(0.18000486, 0.18000486, 0.18000486, 1)
+
+[node name="Line2D3" type="Line2D" parent="TrackBox/Tracks" unique_id=522879565]
+position = Vector2(0, 351)
+points = PackedVector2Array(0, 0, 1200, 0)
+width = 25.0
+default_color = Color(0.18000486, 0.18000486, 0.18000486, 1)
+
+[node name="Line2D4" type="Line2D" parent="TrackBox/Tracks" unique_id=731495995]
+position = Vector2(0, 484)
+points = PackedVector2Array(0, 0, 1200, 0)
+width = 25.0
+default_color = Color(0.18000486, 0.18000486, 0.18000486, 1)
+
+[node name="Boxes" type="Node2D" parent="." unique_id=1190360250]
+
+[node name="Box" type="Node2D" parent="Boxes" unique_id=42436544]
+
+[node name="Area2D" type="Area2D" parent="Boxes/Box" unique_id=2056398029]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Boxes/Box/Area2D" unique_id=1340257419]
+shape = SubResource("RectangleShape2D_4psxy")
+
+[node name="Sprite2D" type="Sprite2D" parent="Boxes/Box" unique_id=1073772983]
+material = SubResource("ShaderMaterial_kwkco")
+texture = SubResource("PlaceholderTexture2D_51oux")
